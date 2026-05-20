@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Codex Desktop</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <!-- 侧边栏 -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <h1 class="logo">🖥️ Codex</h1>
+      <button id="new-chat-btn" class="new-chat-btn" title="新对话">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        新对话
+      </button>
+    </div>
+    <div id="conversation-list" class="conversation-list">
+      <!-- 动态生成 -->
+    </div>
+    <div class="sidebar-footer">
+      <span class="status-dot"></span> Codex Desktop v1.0
+    </div>
+  </aside>
+
+  <!-- 主区域 -->
+  <main id="main" class="main">
+    <!-- 聊天区域 -->
+    <div id="chat-area" class="chat-area">
+      <div id="messages" class="messages">
+        <!-- 动态生成 -->
+      </div>
+    </div>
+
+    <!-- 输入区域 -->
+    <div class="input-area">
+      <div class="input-wrapper">
+        <textarea id="prompt-input" rows="1" placeholder="向 Codex 发送消息…" autofocus></textarea>
+        <button id="send-btn" class="send-btn" disabled>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </div>
+      <p class="disclaimer">Codex Desktop 调用本地 Codex CLI</p>
+    </div>
+  </main>
+
+  <!-- 对话选择提示 -->
+  <div id="welcome" class="welcome">
+    <div class="welcome-content">
+      <div class="welcome-icon">🖥️</div>
+      <h2>Codex Desktop</h2>
+      <p>选择一个对话继续，或创建新对话</p>
+      <button id="welcome-new-btn" class="new-chat-btn primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        开始新对话
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- 加载指示器 -->
+<div id="loading-overlay" class="loading-overlay hidden">
+  <div class="loading-spinner"></div>
+  <p>Codex 正在思考…</p>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
