@@ -1,4 +1,6 @@
 __pycache__/
-backend/data/
 *.pyc
+*.pyo
 .DS_Store
+.venv/
+data/
